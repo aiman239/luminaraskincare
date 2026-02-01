@@ -1,0 +1,246 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aqualumia Facewash | Luminara Skincare</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#0fb9b1;
+  --dark:#0f172a;
+  --gray:#64748b;
+  --bg:#f8fafc;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:var(--bg);color:var(--dark)}
+
+.container{max-width:1200px;margin:auto;padding:40px 20px}
+
+/* HEADER */
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:700}
+.logo span{color:var(--primary)}
+
+/* HERO */
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+}
+
+/* SLIDER */
+.slider{
+  position:relative;
+  overflow:hidden;
+  border-radius:20px;
+}
+.slides{
+  display:flex;
+  transition:.5s;
+}
+.slide{
+  min-width:100%;
+  height:500px;
+  background:#e5e7eb;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  color:#9ca3af;
+}
+.nav{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:white;
+  border:none;
+  padding:10px;
+  cursor:pointer;
+}
+.prev{left:10px}
+.next{right:10px}
+
+/* PRODUCT */
+.product-title{font-size:36px;font-weight:700}
+.brand{color:var(--primary);margin:10px 0}
+.price{font-size:30px;font-weight:700}
+.old{font-size:18px;text-decoration:line-through;color:#94a3b8;margin-left:10px}
+.delivery{color:green;font-weight:500;margin:8px 0}
+.rating{color:#facc15;margin:10px 0}
+
+.buy-btn{
+  background:var(--primary);
+  color:white;
+  padding:16px;
+  border:none;
+  border-radius:12px;
+  font-size:18px;
+  width:100%;
+  margin-top:20px;
+  cursor:pointer;
+}
+
+/* TRUST */
+.trust{display:flex;gap:15px;font-size:14px;color:var(--gray);margin-top:15px}
+
+/* SECTIONS */
+section{margin-top:80px}
+.section-title{font-size:28px;margin-bottom:20px}
+
+/* CARDS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.card{
+  background:white;
+  padding:25px;
+  border-radius:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+/* REVIEWS */
+.review{background:white;padding:20px;border-radius:14px;margin-bottom:15px}
+
+/* FAQ */
+.faq{background:white;padding:20px;border-radius:14px;margin-bottom:10px}
+
+/* SCROLL ANIMATION */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:.8s;
+}
+.reveal.active{
+  opacity:1;
+  transform:none;
+}
+
+/* STICKY BUY */
+.sticky{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  background:white;
+  padding:15px;
+  box-shadow:0 -5px 20px rgba(0,0,0,.1);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.sticky button{
+  background:var(--primary);
+  color:white;
+  border:none;
+  padding:12px 25px;
+  border-radius:10px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .slide{height:380px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="container">
+  <div class="logo">Luminara <span>Skincare</span></div>
+</header>
+
+<div class="container hero">
+  <!-- IMAGE SLIDER -->
+  <div class="slider">
+    <div class="slides" id="slides">
+      <div class="slide"><img src="S750a6610faf0442580d31eef46b795ecm.jpg_720x720q80.jpg_.webp" alt=""></div>
+      <div class="slide"><img src="S3925d22473854a21a203f5766a76dcd9b.jpg_720x720q80.jpg_.webp" alt=""></div>
+      <div class="slide"><img src="S6e5a61b6597e4fafb148c9747900b2afX.jpg_720x720q80.jpg_.webp" alt=""></div>
+    </div>
+    <button class="nav prev" onclick="move(-1)">‹</button>
+    <button class="nav next" onclick="move(1)">›</button>
+  </div>
+
+  <!-- PRODUCT INFO -->
+  <div>
+    <h1 class="product-title">Aqualumia Facewash</h1>
+    <p class="brand">by Luminara Skincare</p>
+    <div class="rating">★★★★★ (4.8/5)</div>
+    <div class="price">Rs 799 <span class="old">Rs 1299</span></div>
+    <div class="delivery">🚚 Free Delivery in Karachi</div>
+    <p>Hydrating & glow-boosting facewash for fresh, healthy skin.</p>
+
+    <button class="buy-btn" onclick="buyNow()">Buy Now</button>
+
+    <div class="trust">
+      <div>✔ Dermatologist Tested</div>
+      <div>✔ Best for oily skin</div>
+      <div>✔ Fits in all Skin Types</div>
+    </div>
+  </div>
+</div>
+
+<section class="container reveal">
+  <h2 class="section-title">Why You’ll Love It</h2>
+  <div class="grid">
+    <div class="card">💧 Deep Hydration</div>
+    <div class="card">✨ Instant Glow</div>
+    <div class="card">🌿 Natural Formula</div>
+    <div class="card">🧴 Removes oily skin instantly</div>
+  </div>
+</section>
+
+<section class="container reveal">
+  <h2 class="section-title">Customer Reviews</h2>
+  <div class="review">⭐️⭐️⭐️⭐️⭐️ Skin feels super fresh!</div>
+  <div class="review">⭐️⭐️⭐️⭐️⭐️ Perfect for daily use.</div>
+  <div class="review">⭐️⭐️⭐️⭐️⭐️ Worth every rupee.</div>
+</section>
+
+<section class="container reveal">
+  <h2 class="section-title">FAQs</h2>
+  <div class="faq"><b>Is it safe for sensitive skin?</b><br>Yes, very gentle.</div>
+  <div class="faq"><b>How often to use?</b><br>Twice daily.</div>
+  <div class="faq"><b>Delivery available?</b><br>Free in Karachi.</div>
+</section>
+
+<div class="sticky">
+  <strong>Rs 799</strong>
+  <button onclick="buyNow()">Buy Now</button>
+</div>
+
+<script>
+/* WHATSAPP */
+function buyNow(){
+  const msg="Can I get more info on this?";
+  window.open("https://wa.me/923171152186?text="+encodeURIComponent(msg),"_blank");
+}
+
+/* SLIDER */
+let index=0;
+function move(step){
+  const slides=document.getElementById("slides");
+  const total=slides.children.length;
+  index=(index+step+total)%total;
+  slides.style.transform=`translateX(-${index*100}%)`;
+}
+
+/* SCROLL REVEAL */
+window.addEventListener("scroll",()=>{
+  document.querySelectorAll(".reveal").forEach(el=>{
+    const top=el.getBoundingClientRect().top;
+    if(top < window.innerHeight-100) el.classList.add("active");
+  });
+});
+</script>
+
+</body>
+</html>
